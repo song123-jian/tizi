@@ -14,9 +14,9 @@ Android 工程内的 `core/vendor/mihomo`、`core/vendor/gvisor`、`core/vendor/
 
 ## 构建准备
 
-Android 工程使用 JDK 17、Android SDK 36、NDK r28c 和 Gradle 9.1.0。Gradle wrapper 位于 `APP/gradlew` 与 `APP/gradlew.bat`。原生构建入口为 `APP/scripts/build_core.ps1`，该脚本按原工程布局从 `clash-party-validation/go/bin/go.exe` 读取 Go，并从 `APP/.tools/android-ndk-r28c` 读取 NDK。按本机环境准备 SDK 路径和签名配置后，可在 `APP` 运行 Gradle 任务。
+Android 工程使用 JDK 17、Android SDK 36、NDK r28c 和 Gradle 9.1.0。Gradle wrapper 位于 `APP/gradlew` 与 `APP/gradlew.bat`。原生构建入口为 `APP/scripts/build_core.ps1`。该脚本读取 `clash-party-validation/go/bin/go.exe` 和 `APP/.tools/android-ndk-r28c` 中的本地工具链，这些工具不随源码提交。Gradle 的 SDK 路径和本机签名配置也需自行准备。
 
-电脑端使用 `pnpm@11.8.0`，命令以 `clash-party/package.json` 为准。构建所需的 sidecar 和依赖由工程准备流程提供。`scripts/build-luckycore.mjs` 的固定 revision 检查需要匹配的上游 Git checkout。随库的 Mihomo 目录保存当前源文件，构建时应按脚本准备固定 revision 的上游 Git 元数据及本地源码差异。
+电脑端使用 `pnpm@11.8.0`，命令以 `clash-party/package.json` 为准。构建所需的 sidecar 和依赖由工程准备流程提供。`scripts/build-luckycore.mjs` 的固定 revision 检查需要匹配的上游 Git checkout。随库的 Mihomo 目录保存当前源文件，目录提交为普通源码文件，不含 `.git`。构建该核心时，应使用脚本要求的基线版本，核对其中的 `adapter/outbound/http.go` 和 `adapter/outbound/http_reader_test.go` 与上传源码一致，再按项目脚本运行。
 
 各环境自行管理工具链、本机配置、个人订阅和签名身份。第三方源码的许可与上游说明保留在各自目录。
 
