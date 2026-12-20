@@ -1,0 +1,13 @@
+.gradle/
+.kotlin/
+**/build/
+local.properties
+.tools/
+core/vendor/
+app/src/main/jniLibs/
+*.jks
+*.keystore
+release/*-key.properties
+.signing/
+signing.local.properties
+evidence/fixture/fixture-key.pem

@@ -1,0 +1,5 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="connect" android:enabled="true" android:icon="@drawable/ic_notification" android:shortcutShortLabel="@string/shortcut_connect">
+        <intent android:action="com.lucky.CONNECT" android:targetPackage="@string/shortcut_target_package" android:targetClass="com.lucky.accelerator.MainActivity" />
+    </shortcut>
+</shortcuts>
