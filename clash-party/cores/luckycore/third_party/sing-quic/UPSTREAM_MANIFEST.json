@@ -1,0 +1,174 @@
+{
+  "module": "github.com/metacubex/sing-quic",
+  "version": "v0.0.0-20260904234848-1c242664697a",
+  "originalFiles": [
+    {
+      "path": ".gitignore",
+      "bytes": 27,
+      "sha256": "73b134205f4ed9e6350d789d3d067ea1a936ae377c04a1d47aab76a83065278f"
+    },
+    {
+      "path": ".golangci.yml",
+      "bytes": 256,
+      "sha256": "4bb6fca1c815d78212f5db97af68f64d97655041deac1905fcc98014c2199fbc"
+    },
+    {
+      "path": "go.mod",
+      "bytes": 706,
+      "sha256": "24e72d7ac96de0f36793f0f8d957ae0480cfd2e83b180708b0bff13901520672"
+    },
+    {
+      "path": "go.sum",
+      "bytes": 2984,
+      "sha256": "33bdcce0092576cfa0952543e19e7f8a8c93d82344c2514e59c56d0ae9eb29ee"
+    },
+    {
+      "path": "hysteria2/client.go",
+      "bytes": 21127,
+      "sha256": "082b7dbbc88fe48810f35969dbe367aba47ebd251a951ddb1176a70fade76ca7"
+    },
+    {
+      "path": "hysteria2/client_packet.go",
+      "bytes": 1059,
+      "sha256": "0ba7e59ecd2646ef984057b6eb9b3d47b200c5c43d4e4e36d1ff495a93dc906f"
+    },
+    {
+      "path": "hysteria2/congestion/brutal.go",
+      "bytes": 5564,
+      "sha256": "3cc8917369791f16d171e6cf04d2e982e83b5ec9222bd36a6a69af742cb791c0"
+    },
+    {
+      "path": "hysteria2/congestion/pacer.go",
+      "bytes": 2596,
+      "sha256": "62adb9c418f5c59ef464ada60f71d045242f3af8eba6eead2e2ea5ce9d87e73a"
+    },
+    {
+      "path": "hysteria2/congestion.go",
+      "bytes": 117,
+      "sha256": "15dc1f61ec6c18618ca13701b37076decb2513fd03968d9d2e4620e39e25d6fd"
+    },
+    {
+      "path": "hysteria2/gecko.go",
+      "bytes": 5923,
+      "sha256": "29f99427eac6135de567202a87e97aa141cd11fc5d193b5d1195045b38fa7106"
+    },
+    {
+      "path": "hysteria2/internal/protocol/http.go",
+      "bytes": 1844,
+      "sha256": "71a5b0fc7b9feebba00ebc92d8fa9276b19b6452e81f3266f40a5136e944091f"
+    },
+    {
+      "path": "hysteria2/internal/protocol/padding.go",
+      "bytes": 637,
+      "sha256": "ca93d4b0e173df3fa1a422655fa98e8af5160c8c592f6eaf7f8e530d78387908"
+    },
+    {
+      "path": "hysteria2/internal/protocol/proxy.go",
+      "bytes": 6814,
+      "sha256": "1053fbe7a1d4cc97b4120c971cd1bc78068de3434db423b84ceb22ba87dd939f"
+    },
+    {
+      "path": "hysteria2/internal/stun/stun.go",
+      "bytes": 3205,
+      "sha256": "2842679924c9ad3520a014e4bc2338eecc4fbcdb273df8df50b13df4aee8d40f"
+    },
+    {
+      "path": "hysteria2/packet.go",
+      "bytes": 10370,
+      "sha256": "0afdc290cb475746301c5dd83f9e4881500b4bfb9fe3bfb954a4f7a83a75cdad"
+    },
+    {
+      "path": "hysteria2/packet_wait.go",
+      "bytes": 1003,
+      "sha256": "e2669690f9b27efaa03bb7f04b3670d282c66e41eef0ceeedf5e3181f1d1605b"
+    },
+    {
+      "path": "hysteria2/protocol.go",
+      "bytes": 288,
+      "sha256": "658c4458b9e720e5a6c1ffb92e35c12958570503d45dda80dd3630de5235a115"
+    },
+    {
+      "path": "hysteria2/realm/control.go",
+      "bytes": 8177,
+      "sha256": "4dd8a775440a511c97693ef11dcdb9e99a23dde697896cdf447c36428fce1865"
+    },
+    {
+      "path": "hysteria2/realm/errors_go120.go",
+      "bytes": 109,
+      "sha256": "ad48506b359655e6ce92ad02a4837a9d5a06e9bdb6116fbe0ada9f4dc0a30ab7"
+    },
+    {
+      "path": "hysteria2/realm/errors_go121.go",
+      "bytes": 94,
+      "sha256": "e4163c7b58c1c85ef5bb6726233cbef97c51c36d90652f22dde2573cd58a0bb4"
+    },
+    {
+      "path": "hysteria2/realm/punch.go",
+      "bytes": 2770,
+      "sha256": "a811a746210bac6bc0a7c8775223ccaea23f2b698cf220bc1a616d847372e1a8"
+    },
+    {
+      "path": "hysteria2/realm/punch_conn.go",
+      "bytes": 2927,
+      "sha256": "e50d111063b98192736bbf588bba97b88ecca1995405b8cbb6ea084ee8fff154"
+    },
+    {
+      "path": "hysteria2/realm/punch_engine.go",
+      "bytes": 6083,
+      "sha256": "b47796de7892058471920b0bd1c3d967a6e2e9c8b39bb83db37a3bfce9ceb25f"
+    },
+    {
+      "path": "hysteria2/realm/server.go",
+      "bytes": 10687,
+      "sha256": "271132f576dc1c3de61360e19d518b775cf9ffd59875b3729e985e6547903a4d"
+    },
+    {
+      "path": "hysteria2/realm/stun.go",
+      "bytes": 6896,
+      "sha256": "b44952a830422a91983cf8227478a826969872b86e425243698ef821eb17c8f2"
+    },
+    {
+      "path": "hysteria2/salamander.go",
+      "bytes": 1351,
+      "sha256": "6c0af9f50cf5bfc986c2ed206487e78db7eae40749110cfc45ba88343901037c"
+    },
+    {
+      "path": "hysteria2/service.go",
+      "bytes": 12486,
+      "sha256": "e5a5ef6e04d69abe581eb90bebf7591a0b59e29a5af6d851bb80e157f1e0b889"
+    },
+    {
+      "path": "hysteria2/service_packet.go",
+      "bytes": 1674,
+      "sha256": "b936a5b120541ad5dbc082d76a829792472e23a5803a95d2936c9948d2e6056e"
+    },
+    {
+      "path": "LICENSE",
+      "bytes": 674,
+      "sha256": "2f02b7486bcfa90d115c71a20437f3906b6fd5bef81c5dc0efd341399e89d0fd"
+    },
+    {
+      "path": "Makefile",
+      "bytes": 531,
+      "sha256": "7bb06130de435e7bcb71c2ce2f56003f7a6fee8e6197573c114ee58c80475385"
+    },
+    {
+      "path": "quic.go",
+      "bytes": 1159,
+      "sha256": "14972c8545e11d9731e3557926aac00389295d5014d538e8ae8a7bacc02a4c00"
+    },
+    {
+      "path": "README.md",
+      "bytes": 74,
+      "sha256": "23d164192acf8cd50a54a5cc479ba7425da359897b032947003818189773a090"
+    }
+  ],
+  "patches": [
+    {
+      "path": "hysteria2/client.go",
+      "sha256": "9439d6699f457a80fa76cf9fcd369f12ead0be548abad338dd792804d733e2db",
+      "bytes": 21854,
+      "change": "Expose CloseWrite with lazy TCP request header emission and typed remote STOP_SENDING(0) normalization; preserve local/nonzero errors and leave Close unchanged."
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+--- a/hysteria2/client.go
++++ b/hysteria2/client.go
+@@ -2,6 +2,7 @@
+ 
+ import (
+ 	"context"
++	"errors"
+ 	"io"
+ 	"net"
+ 	"net/netip"
+@@ -748,6 +749,27 @@
+ 	return M.Socksaddr{}
+ }
+ 
++// CloseWrite sends EOF without cancelling the response reader. Write the lazy
++// request header even for an empty application request before sending the FIN.
++func (c *clientConn) CloseWrite() error {
++	if !c.requestWritten {
++		if _, err := c.Write(nil); err != nil {
++			return err
++		}
++	}
++	err := c.Stream.Close()
++	if err != nil {
++		// Hysteria2 closes its read direction with STOP_SENDING(0) after
++		// finishing a response. Treat only that remote zero-code reset as
++		// an already-closed sender; preserve local and nonzero failures.
++		var streamErr *quic.StreamError
++		if errors.As(context.Cause(c.Stream.Context()), &streamErr) && streamErr.Remote && streamErr.ErrorCode == 0 {
++			return nil
++		}
++	}
++	return err
++}
++
+ func (c *clientConn) Close() error {
+ 	c.Stream.CancelRead(0)
+ 	err := c.Stream.Close()
