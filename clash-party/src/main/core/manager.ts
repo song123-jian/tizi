@@ -87,6 +87,7 @@ import {
   waitForCoreReady,
   verifyProcessOwner
 } from './process'
+import { assertCoreAvailable } from './integrity'
 import { setPublicDNS, recoverDNS } from './dns'
 import { parseTailscaleLog } from './tailscale-auth'
 import { startProxyProviderWatcher, stopProxyProviderWatcher } from './providerWatcher'
@@ -530,6 +531,7 @@ async function prepareCore(detached: boolean, skipStop = false): Promise<CoreCon
 
   const { 'log-level': logLevel = 'info' as LogLevel, tun } = mihomoConfig
   const corePath = mihomoCorePath(core)
+  await assertCoreAvailable(core)
   const useHelper = !detached && (await shouldUseLinuxHelper(core, corePath))
 
   const startupMode: CoreStartupMode =
@@ -1611,6 +1613,8 @@ export async function checkProfileConfig(
   ageSecretKey?: string,
   opts: CheckProfileOptions = {}
 ): Promise<void> {
+  if (!isValidCoreName(core)) throw new Error('Invalid core name')
+  await assertCoreAvailable(core)
   const corePath = mihomoCorePath(core)
   await syncSmartModelToTestDir()
 

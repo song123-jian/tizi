@@ -11,6 +11,7 @@ import {
 import { restartCore } from './manager'
 import { mihomoProxyDelayAt } from './mihomoApi'
 import { ALLOWED_CORES, isValidCoreName } from './permissions'
+import { assertCoreAvailable, inspectCore } from './integrity'
 
 let switchTail: Promise<unknown> = Promise.resolve()
 
@@ -29,6 +30,7 @@ export function switchCore(core: IAppConfig['core']): Promise<void> {
 async function switchCoreUnlocked(core: IAppConfig['core']): Promise<void> {
   if (!isValidCoreName(core)) throw new Error('Invalid core name')
   if (!existsSync(mihomoCorePath(core))) throw new Error('Selected core binary is unavailable')
+  await assertCoreAvailable(core)
   const previous = (await getAppConfig()).core ?? 'mihomo'
   if (previous === core) return
   await patchAppConfig({ core })
@@ -48,7 +50,11 @@ async function switchCoreUnlocked(core: IAppConfig['core']): Promise<void> {
 }
 
 export async function getAvailableCores(): Promise<IAppConfig['core'][]> {
-  return ALLOWED_CORES.filter((core) => existsSync(mihomoCorePath(core)))
+  const installed = ALLOWED_CORES.filter((core) => existsSync(mihomoCorePath(core)))
+  const inspected = await Promise.all(
+    installed.map(async (core) => ({ core, result: await inspectCore(core) }))
+  )
+  return inspected.filter(({ result }) => result.available).map(({ core }) => core)
 }
 
 export function testAndSwitchCore(

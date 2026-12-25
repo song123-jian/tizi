@@ -2,6 +2,10 @@ import { EventEmitter } from 'events'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { parseTailscaleLog } from './tailscale-auth'
 
+const integrity = vi.hoisted(() => ({ assertCoreAvailable: vi.fn() }))
+vi.mock('./integrity', () => ({ assertCoreAvailable: integrity.assertCoreAvailable }))
+beforeEach(() => integrity.assertCoreAvailable.mockReset().mockResolvedValue(undefined))
+
 const h = vi.hoisted(() => ({
   events: [] as string[],
   online: true,
@@ -406,6 +410,27 @@ describe('completeCoreStartup', () => {
 })
 
 describe('core startup readiness', () => {
+  it('refuses unverified executables used for profile validation too', async () => {
+    integrity.assertCoreAvailable.mockRejectedValueOnce(new Error('Selected core is unavailable: unapproved'))
+    const { checkProfileConfig } = await import('./manager')
+    await expect(checkProfileConfig('/test/profile.yaml', 'mihomo-alpha')).rejects.toThrow('unapproved')
+    expect(integrity.assertCoreAvailable).toHaveBeenCalledWith('mihomo-alpha')
+    expect(h.spawn).not.toHaveBeenCalled()
+  })
+
+  it.each(['startCore', 'startCoreForStartup', 'restartCore'] as const)(
+    '%s refuses an invalid core before configuration generation, DNS changes or spawn',
+    async (entryPoint) => {
+      integrity.assertCoreAvailable.mockRejectedValueOnce(new Error('Selected core is unavailable: hash-mismatch'))
+      const api = await import('./manager')
+      await expect(api[entryPoint]()).rejects.toThrow('hash-mismatch')
+      expect(integrity.assertCoreAvailable).toHaveBeenCalledWith('mihomo')
+      expect(h.generateProfile).not.toHaveBeenCalled()
+      expect(h.setPublicDNS).not.toHaveBeenCalled()
+      expect(h.spawn).not.toHaveBeenCalled()
+    }
+  )
+
   it('completes startup when API and provider lines arrive in the same chunk', async () => {
     const { startCore } = await import('./manager')
     const ready = startCore()

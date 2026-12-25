@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "serviceProtocol": 1,
+  "targets": {
+    "win32-x64": {
+      "mihomo": {
+        "fileName": "mihomo.exe",
+        "role": "default-and-service-relay",
+        "required": true,
+        "approval": "pinned-legacy",
+        "version": null,
+        "source": "Project legacy pin in services/windows/LuckyNetwork.cs; original artifact and version evidence required",
+        "sha256": "275D3061F18519A2D29C72169DA8BF768DC9681BBB6F891432D0B3673B9C922C",
+        "capabilities": []
+      },
+      "mihomo-lucky": {
+        "fileName": "mihomo-lucky.exe",
+        "role": "optional-compatibility-host",
+        "required": false,
+        "approval": "pending",
+        "version": "v1.19.35-luckycore.1",
+        "source": "scripts/build-luckycore.mjs; source revision af0c8cd6fe314e01cad8bb6bfbe3df717262a1a0",
+        "sha256": null,
+        "capabilities": []
+      },
+      "mihomo-alpha": {
+        "fileName": "mihomo-alpha.exe",
+        "role": "optional-preview",
+        "required": false,
+        "approval": "pending",
+        "version": null,
+        "source": "https://github.com/MetaCubeX/mihomo/releases/tag/Prerelease-Alpha",
+        "sha256": null,
+        "capabilities": []
+      },
+      "mihomo-smart": {
+        "fileName": "mihomo-smart.exe",
+        "role": "optional-smart",
+        "required": false,
+        "approval": "pending",
+        "version": null,
+        "source": "https://github.com/vernesong/mihomo/releases/tag/Prerelease-Alpha",
+        "sha256": null,
+        "capabilities": []
+      },
+      "mihomo-specific": {
+        "fileName": "mihomo-specific.exe",
+        "role": "user-selected",
+        "required": false,
+        "approval": "pending",
+        "version": null,
+        "source": "User-selected release; requires explicit reviewed version and digest before Windows activation",
+        "sha256": null,
+        "capabilities": []
+      }
+    }
+  }
+}

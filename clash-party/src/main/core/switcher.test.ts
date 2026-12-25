@@ -5,6 +5,8 @@ const h = vi.hoisted(() => ({
   getAppConfig: vi.fn(),
   patchAppConfig: vi.fn(),
   restartCore: vi.fn(),
+  assertCoreAvailable: vi.fn(),
+  inspectCore: vi.fn(),
   mihomoProxyDelayAt: vi.fn()
 }))
 
@@ -14,6 +16,10 @@ vi.mock('../config', () => ({
   patchAppConfig: h.patchAppConfig
 }))
 vi.mock('../utils/dirs', () => ({ mihomoCorePath: (core: string) => `C:\\cores\\${core}.exe` }))
+vi.mock('./integrity', () => ({
+  assertCoreAvailable: h.assertCoreAvailable,
+  inspectCore: h.inspectCore
+}))
 vi.mock('./manager', () => ({ restartCore: h.restartCore }))
 vi.mock('./mihomoApi', () => ({ mihomoProxyDelayAt: h.mihomoProxyDelayAt }))
 vi.mock('./permissions', () => ({
@@ -34,8 +40,10 @@ beforeEach(async () => {
   h.patchAppConfig.mockImplementation(async ({ core }: Partial<IAppConfig>) => {
     if (core) currentCore = core
   })
-  h.restartCore.mockResolvedValue(undefined)
-  h.mihomoProxyDelayAt.mockResolvedValue({ delay: 100 })
+  h.restartCore.mockReset().mockResolvedValue(undefined)
+  h.assertCoreAvailable.mockReset().mockResolvedValue(undefined)
+  h.inspectCore.mockReset().mockResolvedValue({ available: true, status: 'verified' })
+  h.mihomoProxyDelayAt.mockReset().mockResolvedValue({ delay: 100 })
   api = await import('./switcher')
 })
 
@@ -43,6 +51,25 @@ describe('core switching', () => {
   it('lists only core binaries that exist', async () => {
     h.existsSync.mockImplementation((file: string) => file.includes('mihomo.exe'))
     await expect(api.getAvailableCores()).resolves.toEqual(['mihomo'])
+  })
+
+  it('omits installed cores that fail validation', async () => {
+    h.inspectCore.mockImplementation(async (core: string) =>
+      core === 'mihomo'
+        ? { available: true, status: 'verified' }
+        : { available: false, status: 'unapproved' }
+    )
+    await expect(api.getAvailableCores()).resolves.toEqual(['mihomo'])
+    expect(h.inspectCore).toHaveBeenCalledWith('mihomo-alpha')
+  })
+
+  it('rejects a failed validation without changing selection or restarting', async () => {
+    h.assertCoreAvailable.mockRejectedValueOnce(new Error('Selected core is unavailable: hash-mismatch'))
+    await expect(api.switchCore('mihomo-alpha')).rejects.toThrow('hash-mismatch')
+    expect(h.assertCoreAvailable).toHaveBeenCalledWith('mihomo-alpha')
+    expect(h.patchAppConfig).not.toHaveBeenCalled()
+    expect(h.restartCore).not.toHaveBeenCalled()
+    expect(currentCore).toBe('mihomo')
   })
 
   it('restores the previous core if restarting the selected core fails', async () => {
